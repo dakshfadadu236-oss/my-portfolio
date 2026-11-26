@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <title>Daksh Fadadu | Computer Engineering Student & Full Stack MERN Developer</title>
+  <meta name="description" content="Professional portfolio of Daksh Fadadu - Computer Engineering undergraduate at LDRP-ITR, specializing in Full Stack MERN Development, Backend Architectures, and C++ Data Structures & Algorithms.">
+  <meta name="keywords" content="Daksh Fadadu, Daksh, Portfolio, Full Stack Developer, MERN Stack, React.js, Node.js, Express, MongoDB, C++, DSA, LDRP-ITR, Software Engineer">
+  <meta name="author" content="Daksh Fadadu">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome 6 Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <!-- Devicon for genuine tech stack icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/devicon.min.css">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="dark-theme">
+  <!-- Interactive Background Canvas -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- Navigation Bar -->
+  <header class="header" id="header">
+    <div class="nav-container">
+      <a href="#hero" class="nav-logo" aria-label="Daksh Fadadu Homepage">
+        <span class="logo-bracket">&lt;</span><span class="logo-name">Daksh</span><span class="logo-accent">.dev /&gt;</span>
+      </a>
+
+      <!-- Status Indicator -->
+      <div class="nav-status-pill">
+        <span class="pulse-indicator"></span>
+        <span class="status-text">Open to Roles &amp; Internships</span>
+      </div>
+
+      <!-- Desktop Nav Menu -->
+      <nav class="nav-menu" id="nav-menu">
+        <ul class="nav-list">
+          <li class="nav-item"><a href="#hero" class="nav-link active"><i class="fa-solid fa-house"></i> Home</a></li>
+          <li class="nav-item"><a href="#about" class="nav-link"><i class="fa-solid fa-user"></i> About</a></li>
+          <li class="nav-item"><a href="#skills" class="nav-link"><i class="fa-solid fa-code"></i> Skills</a></li>
+          <li class="nav-item"><a href="#projects" class="nav-link"><i class="fa-solid fa-laptop-code"></i> Projects</a></li>
+          <li class="nav-item"><a href="#education" class="nav-link"><i class="fa-solid fa-graduation-cap"></i> Education</a></li>
+          <li class="nav-item"><a href="#contact" class="nav-link"><i class="fa-solid fa-paper-plane"></i> Contact</a></li>
+        </ul>
+      </nav>
+
+      <!-- Nav Actions (Resume + Mobile Toggle) -->
+      <div class="nav-actions">
+        <a href="assets/docs/FD_Resume.pdf" download="Daksh_Fadadu_Resume.pdf" class="btn btn-sm btn-outline nav-resume-btn" id="nav-resume-btn" title="Download Resume">
+          <i class="fa-solid fa-file-arrow-down"></i>
+          <span>Resume</span>
+        </a>
+
+        <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <span class="hamburger-bar"></span>
+          <span class="hamburger-bar"></span>
+          <span class="hamburger-bar"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer Menu -->
+    <div class="mobile-drawer" id="mobile-drawer">
+      <div class="drawer-header">
+        <div class="nav-logo">
+          <span class="logo-bracket">&lt;</span><span class="logo-name">Daksh</span><span class="logo-accent">.dev /&gt;</span>
+        </div>
+        <button class="drawer-close" id="drawer-close" aria-label="Close navigation menu">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="drawer-status">
+        <span class="pulse-indicator"></span>
+        <span>Open to Opportunities &amp; Internships</span>
+      </div>
+      <ul class="drawer-list">
+        <li><a href="#hero" class="drawer-link active"><i class="fa-solid fa-house"></i> Home</a></li>
+        <li><a href="#about" class="drawer-link"><i class="fa-solid fa-user"></i> About Me</a></li>
+        <li><a href="#skills" class="drawer-link"><i class="fa-solid fa-code"></i> Technical Skills</a></li>
+        <li><a href="#projects" class="drawer-link"><i class="fa-solid fa-laptop-code"></i> Featured Projects</a></li>
+        <li><a href="#education" class="drawer-link"><i class="fa-solid fa-graduation-cap"></i> Education</a></li>
+        <li><a href="#contact" class="drawer-link"><i class="fa-solid fa-paper-plane"></i> Get in Touch</a></li>
+      </ul>
+      <div class="drawer-footer">
+        <a href="assets/docs/FD_Resume.pdf" download="Daksh_Fadadu_Resume.pdf" class="btn btn-primary btn-block">
+          <i class="fa-solid fa-file-arrow-down"></i> Download Resume
+        </a>
+        <div class="drawer-socials">
+          <a href="https://github.com/dakshfadadu236" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+          <a href="https://www.linkedin.com/in/daksh-fadadu" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="mailto:dakshfadadu236@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="drawer-overlay" id="drawer-overlay"></div>
+  </header>
+
+  <main>
+    <!-- ==================== HERO SECTION ==================== -->
+    <section class="hero-section section" id="hero">
+      <div class="container hero-container">
+        <div class="hero-content">
+          <div class="hero-badge reveal">
+            <span class="badge-icon">⚡</span>
+            <span class="badge-text">Computer Engineering @ LDRP-ITR</span>
+          </div>
+
+          <h1 class="hero-title reveal">
+            Hi, I'm <span class="gradient-text">Daksh Fadadu</span>
+          </h1>
+
+          <div class="hero-typewriter-wrapper reveal">
+            <span class="typewriter-prefix">I am a</span>
+            <span id="typewriter" class="typewriter-text"></span>
+            <span class="typewriter-cursor">|</span>
+          </div>
+
+          <p class="hero-description reveal">
+            Computer Engineering undergraduate at <strong>LDRP-ITR</strong> specializing in scalable full-stack web applications with the <strong>MERN stack</strong> and high-performance algorithmic engineering in <strong>C++</strong>. Dedicated to building secure backend services, efficient database architectures, and intuitive digital experiences.
+          </p>
+
+          <!-- Core Interest Tags -->
+          <div class="hero-interest-tags reveal">
+            <span class="interest-tag"><i class="fa-solid fa-layer-group"></i> Full Stack MERN</span>
+            <span class="interest-tag"><i class="fa-solid fa-server"></i> Backend &amp; REST APIs</span>
+            <span class="interest-tag"><i class="fa-solid fa-sitemap"></i> C++ &amp; Data Structures</span>
+            <span class="interest-tag"><i class="fa-solid fa-building-columns"></i> LDRP-ITR (2024–2028)</span>
+          </div>
+
+          <!-- Hero CTAs -->
+          <div class="hero-cta-group reveal">
+            <a href="#projects" class="btn btn-primary">
+              <span>View Featured Projects</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </a>
+            <a href="assets/docs/FD_Resume.pdf" download="Daksh_Fadadu_Resume.pdf" class="btn btn-gradient-border" id="hero-resume-btn">
+              <i class="fa-solid fa-file-arrow-down"></i>
+              <span>Download Resume</span>
+            </a>
+            <a href="#contact" class="btn btn-glass">
+              <i class="fa-solid fa-paper-plane"></i>
+              <span>Get In Touch</span>
+            </a>
+          </div>
+
+          <!-- Social Links -->
+          <div class="hero-social-bar reveal">
+            <span class="social-label">Connect:</span>
+            <div class="social-links">
+              <a href="https://github.com/dakshfadadu236" target="_blank" rel="noopener noreferrer" class="social-link" title="GitHub Profile" aria-label="GitHub">
+                <i class="fa-brands fa-github"></i>
+              </a>
+              <a href="https://www.linkedin.com/in/daksh-fadadu" target="_blank" rel="noopener noreferrer" class="social-link" title="LinkedIn Profile" aria-label="LinkedIn">
+                <i class="fa-brands fa-linkedin-in"></i>
+              </a>
+              <a href="mailto:dakshfadadu236@gmail.com" class="social-link" title="Send Email" aria-label="Email">
+                <i class="fa-solid fa-envelope"></i>
+              </a>
+              <a href="#skills" class="social-link" title="Competitive Programming & DSA" aria-label="LeetCode / Codeforces">
+                <i class="fa-solid fa-code-compare"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Visual / Avatar Card -->
+        <div class="hero-visual reveal">
+          <div class="avatar-card-wrapper">
+            <!-- Glowing Orbit Rings -->
+            <div class="orbit-glow-ring ring-1"></div>
+            <div class="orbit-glow-ring ring-2"></div>
+
+            <!-- Avatar Container -->
+            <div class="avatar-container">
+              <img src="assets/images/avatar.svg" alt="FD - Developer Avatar" class="avatar-image">
+            </div>
+
+            <!-- Floating Tech Badges -->
+            <div class="floating-pill pill-react" data-speed="1.2">
+              <i class="devicon-react-original colored"></i>
+              <span>React.js</span>
+            </div>
+
+            <div class="floating-pill pill-node" data-speed="1.5">
+              <i class="devicon-nodejs-plain colored"></i>
+              <span>Node.js</span>
+            </div>
+
+            <div class="floating-pill pill-mongo" data-speed="1.1">
+              <i class="devicon-mongodb-plain colored"></i>
+              <span>MongoDB</span>
+            </div>
+
+            <div class="floating-pill pill-cpp" data-speed="1.4">
+              <i class="devicon-cplusplus-plain colored"></i>
+              <span>C++ &amp; DSA</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scroll Indicator -->
+      <a href="#about" class="hero-scroll-indicator" aria-label="Scroll to About section">
+        <span class="mouse-icon">
+          <span class="wheel"></span>
+        </span>
+        <span class="scroll-text">Scroll Down</span>
+      </a>
+    </section>
+
+    <!-- ==================== ABOUT ME SECTION ==================== -->
+    <section class="about-section section" id="about">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-subtitle"><i class="fa-solid fa-user-tie"></i> 01. About Me</span>
+          <h2 class="section-title">Engineering Scalable Systems with <span class="gradient-text">Precision &amp; Purpose</span></h2>
+          <div class="section-divider"></div>
+        </div>
+
+        <div class="about-grid">
+          <!-- Left: Narrative -->
+          <div class="about-bio-card card-glass reveal">
+            <div class="bio-header">
+              <div class="bio-tag"><i class="fa-solid fa-code"></i> developer-profile.ts</div>
+              <div class="terminal-dots">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+              </div>
+            </div>
+
+            <div class="bio-content">
+              <p class="bio-highlight">
+                Hello! I'm <strong>Daksh Fadadu</strong>, a Computer Engineering undergraduate at <strong>LDRP-ITR</strong> with a strong commitment to modern full-stack web engineering and robust backend architecture.
+              </p>
+              <p>
+                My foundation in software engineering began with systems programming and Data Structures &amp; Algorithms in <strong>C++</strong>, cultivating an analytical mindset toward algorithmic complexity, memory management, and clean code principles. Expanding into web technologies, I engineer end-to-end applications utilizing the <strong>MERN Stack (MongoDB, Express.js, React.js, Node.js)</strong>.
+              </p>
+              <p>
+                From architecting atomic ACID financial transaction engines and token-secured REST APIs to integrating intelligent AI evaluation workflows, I focus on building reliable, maintainable software that delivers measurable real-world performance.
+              </p>
+
+              <!-- Philosophy Badges -->
+              <div class="philosophy-tags">
+                <div class="phil-tag"><i class="fa-solid fa-check-circle"></i> Clean, Modular Architecture</div>
+                <div class="phil-tag"><i class="fa-solid fa-check-circle"></i> C++ Algorithmic Optimization</div>
+                <div class="phil-tag"><i class="fa-solid fa-check-circle"></i> ACID Transactions &amp; Security</div>
+                <div class="phil-tag"><i class="fa-solid fa-check-circle"></i> Responsive Component Systems</div>
+              </div>
+
+              <!-- Action button -->
+              <div class="bio-action">
+                <a href="#contact" class="btn btn-sm btn-primary">
+                  <span>Let's collaborate</span>
+                  <i class="fa-solid fa-handshake"></i>
+                </a>
+                <a href="assets/docs/FD_Resume.pdf" download="Daksh_Fadadu_Resume.pdf" class="btn btn-sm btn-outline">
+                  <i class="fa-solid fa-download"></i> Get CV
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Core Focus Pillars -->
+          <div class="about-pillars">
+            <div class="pillar-card card-glass reveal">
+              <div class="pillar-icon-box icon-mern">
+                <i class="fa-solid fa-layer-group"></i>
+              </div>
+              <div class="pillar-info">
+                <h3>Full Stack MERN Development</h3>
+                <p>Creating seamless, responsive single-page web applications with React.js, Tailwind CSS, modular Node.js/Express backends, and robust MongoDB databases.</p>
+              </div>
+            </div>
+
+            <div class="pillar-card card-glass reveal">
+              <div class="pillar-icon-box icon-backend">
+                <i class="fa-solid fa-server"></i>
+              </div>
+              <div class="pillar-info">
+                <h3>Backend Architecture &amp; APIs</h3>
+                <p>Architecting secure RESTful APIs, JWT/OAuth authentication systems, database schema designs, middleware security, and real-time Socket communication.</p>
+              </div>
+            </div>
+
+            <div class="pillar-card card-glass reveal">
+              <div class="pillar-icon-box icon-dsa">
+                <i class="fa-solid fa-brain"></i>
+              </div>
+              <div class="pillar-info">
+                <h3>DSA &amp; Algorithmic Thinking</h3>
+                <p>Extensive practice solving algorithmic problems with C++, mastering graphs, dynamic programming, trees, and optimizing code for maximum efficiency.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Stats Counter Strip -->
+        <div class="stats-strip reveal">
+          <div class="stat-item">
+            <span class="stat-number" data-target="500">500+</span>
+            <span class="stat-label">DSA Problems Solved</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <span class="stat-number">LDRP-ITR</span>
+            <span class="stat-label">Computer Engineering (2024–2028)</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <span class="stat-number">MERN</span>
+            <span class="stat-label">Full Stack Specialization</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <span class="stat-number">100%</span>
+            <span class="stat-label">Production Code Standards</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TECHNICAL SKILLS SECTION ==================== -->
+    <section class="skills-section section" id="skills">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-subtitle"><i class="fa-solid fa-code"></i> 02. Technical Skills</span>
+          <h2 class="section-title">My Tech Stack &amp; <span class="gradient-text">Expertise</span></h2>
+          <div class="section-divider"></div>
+        </div>
+
+        <!-- Skills Filter Tabs -->
+        <div class="skills-filter reveal">
+          <button class="skill-filter-btn active" data-filter="all">All Skills</button>
+          <button class="skill-filter-btn" data-filter="frontend">Frontend</button>
+          <button class="skill-filter-btn" data-filter="backend">Backend &amp; DB</button>
+          <button class="skill-filter-btn" data-filter="languages">Languages</button>
+          <button class="skill-filter-btn" data-filter="core">Core &amp; Tools</button>
+        </div>
+
+        <!-- Skills Cards Grid -->
+        <div class="skills-grid">
+          <!-- Skill: React.js -->
+          <div class="skill-card card-glass reveal" data-category="frontend">
+            <div class="skill-header">
+              <div class="skill-icon-wrapper" style="color: #61DAFB;">
+                <i class="devicon-react-original colored"></i>
+              </div>
+              <div class="skill-meta">
+                <h4 class="skill-name">React.js</h4>
+                <span class="skill-badge badge-frontend">Frontend</span>
+              </div>
+            </div>
+            <p class="skill-desc">Hooks, Functional Components, Context API, Redux Toolkit, Virtual DOM, React Router.</p>
+          </div>
+
+          <!-- Skill: Node.js -->
+          <div class="skill-card card-glass reveal" data-category="backend">
+            <div class="skill-header">
+              <div class="skill-icon-wrapper" style="color: #339933;">
+                <i class="devicon-nodejs-plain colored"></i>
+              </div>
+              <div class="skill-meta">
+                <h4 class="skill-name">Node.js</h4>
+                <span class="skill-badge badge-backend">Backend</span>
+              </div>
+            </div>
+            <p class="skill-desc">Event-driven runtime, asynchronous I/O, file systems, streams, NPM ecosystem, microservices.</p>
+          </div>
+
+          <!-- Skill: Express.js -->
+          <div class="skill-card card-glass reveal" data-category="backend">
+            <div class="skill-header">
+              <div class="skill-icon-wrapper" style="color: #ffffff;">
+                <i class="devicon-express-original"></i>
+              </div>
+              <div class="skill-meta">
+                <h4 class="skill-name">Express.js</h4>
+                <span class="skill-badge badge-backend">Backend</span>
+              </div>
+            </div>
+            <p class="skill-desc">RESTful routing, custom middlewares, error handlers, JWT auth, rate-limiting, CORS.</p>
+          </div>
+
+          <!-- Skill: MongoDB -->
+          <div class="skill-card card-glass reveal" data-category="backend">
+            <div class="skill-header">
+              <div class="skill-icon-wrapper" style="color: #47A248;">
+                <i class="devicon-mongodb-plain colored"></i>
+              </div>
+              <div class="skill-meta">
+                <h4 class="skill-name">MongoDB</h4>
+                <span class="skill-badge badge-backend">Database</span>
+              </div>
+            </div>
+            <p class="skill-desc">NoSQL document schemas, Mongoose ODM, indexing, aggregation pipelines, transaction support.</p>
+          </div>
+
+          <!-- Skill: SQL -->
+          <div class="skill-card card-glass reveal" data-category="backend">
+            <div class="skill-header">
+              <div class="skill-icon-wrapper" style="color: #00758F;">
+                <i class="fa-solid fa-database"></i>
+              </div>
+              <div class="skill-meta">
+                <h4 class="skill-name">SQL</h4>
+                <span class="skill-badge badge-backend">Database</span>
+              </div>
+            </div>
+            <p class="skill-desc">Relational schema design, complex JOIN queries, normalization, indexing, ACID transactions, and CRUD operations.</p>
+          </div>
+
+          <!-- Skill: C++ -->
+          <div class="skill-card card-glass reveal" data-category="languages">
+            <div class="skill-header">
+              <div class="skill-icon-wrapper" style="color: #00599C;">
+                <i class="devicon-cplusplus-plain colored"></i>
+              </div>
+              <div class="skill-meta">
+                <h4 class="skill-name">C++</h4>
+                <span class="skill-badge badge-lang">Language</span>
+              </div>
+            </div>
+            <p class="skill-desc">Modern C++ (17/20), STL containers, memory pointers, multithreading, competitive programming.</p>
+          </div>
+
+          <!-- Skill: JavaScript (ES6+) -->
+          <div class="skill-card card-glass reveal" data-category="languages">
+            <div class="skill-header">
+              <div class="skill-icon-wrapper" style="color: #F7DF1E;">
+                <i class="devicon-javascript-plain colored"></i>
+              </div>
+              <div class="skill-meta">
+                <h4 class="skill-name">JavaScript (ES6+)</h4>
+                <span class="skill-badge badge-lang">Language</span>
+              </div>
+            </div>
+            <p class="skill-desc">Promises, async/await, closures, prototypes, DOM manipulation, ES modules, Event Loop.</p>
+          </div>
+
+          <!-- Skill: HTML5 -->
+          <div class="skill-card card-glass reveal" data-category="frontend">
+            <div class="skill-header">
+              <div class="skill-icon-wrapper" style="color: #E34F26;">
+                <i class="devicon-html5-plain colored"></i>
+              </div>
+              <div class="skill-meta">
+                <h4 class="skill-name">HTML5</h4>
+                <span class="skill-badge badge-frontend">Frontend</span>
+              </div>
+            </div>
+            <p class="skill-desc">Semantic markup, accessibility (ARIA), canvas API, responsive media, SEO fundamentals.</p>
+          </div>
+
+          <!-- Skill: CSS3 -->
+          <div class="skill-card card-glass reveal" data-category="frontend">
+            <div class="skill-header">
+              <div class="skill-icon-wrapper" style="color: #1572B6;">
+                <i class="devicon-css3-plain colored"></i>
+              </div>
+              <div class="skill-meta">
+                <h4 class="skill-name">CSS3 &amp; Responsive UI</h4>
+                <span class="skill-badge badge-frontend">Frontend</span>
+              </div>
+            </div>
+            <p class="skill-desc">Flexbox, CSS Grid, custom properties, glassmorphism, keyframe animations, mobile-first design.</p>
+          </div>
+
+          <!-- Skill: Data Structures & Algorithms -->
+          <div class="skill-card card-glass reveal" data-category="core">
+            <div class="skill-header">
+              <div class="skill-icon-wrapper" style="color: #a855f7;">
+                <i class="fa-solid fa-network-wired"></i>
+              </div>
+              <div class="skill-meta">
+                <h4 class="skill-name">Data Structures &amp; Algorithms</h4>
+                <span class="skill-badge badge-core">Core</span>
+              </div>
+            </div>
+            <p class="skill-desc">Arrays, Trees, Graphs, DP, Heap, Trie, Divide &amp; Conquer, Asymptotic Complexity Analysis.</p>
+          </div>
+
+          <!-- Skill: Git & GitHub -->
+          <div class="skill-card card-glass reveal" data-category="core">
+            <div class="skill-header">
+              <div class="skill-icon-wrapper" style="color: #F05032;">
+                <i class="devicon-git-plain colored"></i>
+              </div>
+              <div class="skill-meta">
+                <h4 class="skill-name">Git &amp; GitHub</h4>
+                <span class="skill-badge badge-core">Tools</span>
+              </div>
+            </div>
+            <p class="skill-desc">Version control, branching strategies, rebase, merge conflicts, pull requests, GitHub Actions CI/CD.</p>
+          </div>
+
+          <!-- Skill: REST APIs & Auth -->
+          <div class="skill-card card-glass reveal" data-category="backend">
+            <div class="skill-header">
+              <div class="skill-icon-wrapper" style="color: #06b6d4;">
+                <i class="fa-solid fa-shield-halved"></i>
+              </div>
+              <div class="skill-meta">
+                <h4 class="skill-name">REST APIs &amp; JWT</h4>
+                <span class="skill-badge badge-backend">Backend</span>
+              </div>
+            </div>
+            <p class="skill-desc">Secure token authentication, bcrypt hashing, cookie sessions, payload validation, status codes.</p>
+          </div>
+
+          <!-- Skill: OOP & System Design -->
+          <div class="skill-card card-glass reveal" data-category="core">
+            <div class="skill-header">
+              <div class="skill-icon-wrapper" style="color: #10b981;">
+                <i class="fa-solid fa-cubes-stacked"></i>
+              </div>
+              <div class="skill-meta">
+                <h4 class="skill-name">OOP &amp; Core Fundamentals</h4>
+                <span class="skill-badge badge-core">Core</span>
+              </div>
+            </div>
+            <p class="skill-desc">Encapsulation, Polymorphism, Inheritance, SOLID principles, Design Patterns, DBMS &amp; OS concepts.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PROJECTS SECTION ==================== -->
+    <section class="projects-section section" id="projects">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-subtitle"><i class="fa-solid fa-laptop-code"></i> 03. Featured Projects</span>
+          <h2 class="section-title">Things I've <span class="gradient-text">Built &amp; Engineered</span></h2>
+          <div class="section-divider"></div>
+        </div>
+
+        <!-- Project Filter Buttons -->
+        <div class="project-filters reveal">
+          <button class="project-filter-btn active" data-filter="all">All Projects</button>
+          <button class="project-filter-btn" data-filter="banking">Bank Management</button>
+          <button class="project-filter-btn" data-filter="ai">AI Resume Analyzer</button>
+        </div>
+
+        <!-- Project Cards Grid -->
+        <div class="projects-grid">
+          <!-- Project 1: Bank Transaction Management System -->
+          <article class="project-card card-glass reveal" data-category="banking" data-project-id="bank-transaction">
+            <div class="project-image-wrapper">
+              <img src="assets/images/project-bank.svg" alt="Bank Transaction Management System Preview" class="project-image">
+              <div class="project-overlay">
+                <button class="btn btn-sm btn-primary project-modal-trigger" data-target="bank-transaction">
+                  <i class="fa-solid fa-eye"></i> Quick View
+                </button>
+              </div>
+              <span class="project-badge">Full Stack &amp; Banking</span>
+            </div>
+
+            <div class="project-details">
+              <h3 class="project-title">Bank Transaction Management System</h3>
+              <p class="project-desc">
+                An enterprise-grade banking platform engineered for atomic fund transfers, real-time balance calculations, transaction history audits, multi-account management, and role-based access control with JWT encryption and ACID database guarantees.
+              </p>
+
+              <div class="project-tech-tags">
+                <span class="tech-tag">React.js</span>
+                <span class="tech-tag">Node.js</span>
+                <span class="tech-tag">Express.js</span>
+                <span class="tech-tag">MongoDB</span>
+                <span class="tech-tag">ACID Transactions</span>
+                <span class="tech-tag">JWT</span>
+                <span class="tech-tag">RESTful APIs</span>
+              </div>
+
+              <div class="project-links">
+                <a href="https://github.com/dakshfadadu236" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="View Bank Transaction Management System Source Code">
+                  <i class="fa-brands fa-github"></i>
+                  <span>GitHub</span>
+                </a>
+                <a href="https://bank-ledger.enterprise.io" target="_blank" rel="noopener noreferrer" class="project-link link-demo" aria-label="View Bank Transaction Management System Live Demo">
+                  <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                  <span>Live Demo</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2: AI Powered Resume Analyzer -->
+          <article class="project-card card-glass reveal" data-category="ai" data-project-id="ai-resume">
+            <div class="project-image-wrapper">
+              <img src="assets/images/project-resume.svg" alt="AI Powered Resume Analyzer Preview" class="project-image">
+              <div class="project-overlay">
+                <button class="btn btn-sm btn-primary project-modal-trigger" data-target="ai-resume">
+                  <i class="fa-solid fa-eye"></i> Quick View
+                </button>
+              </div>
+              <span class="project-badge">AI &amp; NLP</span>
+            </div>
+
+            <div class="project-details">
+              <h3 class="project-title">AI Powered Resume Analyzer</h3>
+              <p class="project-desc">
+                An intelligent ATS resume evaluator leveraging natural language processing and LLM APIs to parse resumes against target job descriptions, calculate match percentages, detect missing keywords, and suggest actionable improvements.
+              </p>
+
+              <div class="project-tech-tags">
+                <span class="tech-tag">React.js</span>
+                <span class="tech-tag">Node.js</span>
+                <span class="tech-tag">Express.js</span>
+                <span class="tech-tag">OpenAI / NLP</span>
+                <span class="tech-tag">PDF Parsing</span>
+                <span class="tech-tag">MongoDB</span>
+                <span class="tech-tag">Tailwind CSS</span>
+              </div>
+
+              <div class="project-links">
+                <a href="https://github.com/dakshfadadu236" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="View AI Powered Resume Analyzer Source Code">
+                  <i class="fa-brands fa-github"></i>
+                  <span>GitHub</span>
+                </a>
+                <a href="https://ai-resume-analyzer.dev" target="_blank" rel="noopener noreferrer" class="project-link link-demo" aria-label="View AI Powered Resume Analyzer Live Demo">
+                  <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                  <span>Live Demo</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== EDUCATION SECTION ==================== -->
+    <section class="education-section section" id="education">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-subtitle"><i class="fa-solid fa-graduation-cap"></i> 04. Education</span>
+          <h2 class="section-title">Academic Milestones &amp; <span class="gradient-text">Foundations</span></h2>
+          <div class="section-divider"></div>
+        </div>
+
+        <div class="timeline-container">
+          <!-- Timeline Item 1 -->
+          <div class="timeline-item reveal">
+            <div class="timeline-dot">
+              <i class="fa-solid fa-laptop-code"></i>
+            </div>
+            <div class="timeline-card card-glass">
+              <div class="timeline-badge">2024 — 2028 (Ongoing)</div>
+              <h3 class="timeline-title">Bachelor of Engineering in Computer Engineering</h3>
+              <h4 class="timeline-institution"><i class="fa-solid fa-building-columns"></i> LDRP-ITR (LDRP Institute of Technology and Research)</h4>
+              <p class="timeline-desc">
+                Pursuing rigorous foundational training in the Department of Computer Engineering across hardware architectures, software engineering methodologies, database design, and algorithmic problem-solving.
+              </p>
+              
+              <div class="coursework-box">
+                <span class="coursework-title"><i class="fa-solid fa-book-bookmark"></i> Relevant Core Coursework:</span>
+                <div class="coursework-tags">
+                  <span class="course-pill">Data Structures &amp; Algorithms</span>
+                  <span class="course-pill">Object-Oriented Programming (OOP)</span>
+                  <span class="course-pill">Database Management Systems (DBMS)</span>
+                  <span class="course-pill">Operating Systems</span>
+                  <span class="course-pill">Computer Networks</span>
+                  <span class="course-pill">Web Technologies &amp; Architectures</span>
+                  <span class="course-pill">Software Engineering &amp; Testing</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Timeline Item 2 -->
+          <div class="timeline-item reveal">
+            <div class="timeline-dot">
+              <i class="fa-solid fa-atom"></i>
+            </div>
+            <div class="timeline-card card-glass">
+              <div class="timeline-badge">2022 — 2024</div>
+              <h3 class="timeline-title">Higher Secondary Education (Science &amp; Mathematics)</h3>
+              <h4 class="timeline-institution"><i class="fa-solid fa-school"></i> High School</h4>
+              <p class="timeline-desc">
+                Developed strong analytical reasoning and foundational scientific problem-solving rigor with an emphasis on Mathematics, Physics, and Chemistry.
+              </p>
+
+              <div class="coursework-box">
+                <span class="coursework-title"><i class="fa-solid fa-book-bookmark"></i> Key Focus Areas:</span>
+                <div class="coursework-tags">
+                  <span class="course-pill">Mathematics</span>
+                  <span class="course-pill">Physics</span>
+                  <span class="course-pill">Chemistry</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CONTACT SECTION ==================== -->
+    <section class="contact-section section" id="contact">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-subtitle"><i class="fa-solid fa-paper-plane"></i> 05. Get In Touch</span>
+          <h2 class="section-title">Let's Connect &amp; <span class="gradient-text">Build Something Great</span></h2>
+          <div class="section-divider"></div>
+        </div>
+
+        <div class="contact-container">
+          <!-- Left: Contact Details & Socials -->
+          <div class="contact-info card-glass reveal">
+            <h3 class="contact-heading">Have an opportunity or an interesting project?</h3>
+            <p class="contact-subtext">
+              I am actively seeking software engineering internships, junior developer roles, and full-stack project collaborations. Feel free to reach out via the form or through my socials!
+            </p>
+
+            <div class="contact-details-list">
+              <!-- Email Item with Copy Button -->
+              <div class="contact-detail-item">
+                <div class="detail-icon">
+                  <i class="fa-solid fa-envelope"></i>
+                </div>
+                <div class="detail-content">
+                  <span class="detail-label">Email Address</span>
+                  <a href="mailto:dakshfadadu236@gmail.com" class="detail-val" id="email-address-text">dakshfadadu236@gmail.com</a>
+                </div>
+                <button class="btn-copy" id="copy-email-btn" title="Copy email address" aria-label="Copy email">
+                  <i class="fa-regular fa-copy"></i>
+                  <span class="tooltip-text" id="copy-tooltip">Copy</span>
+                </button>
+              </div>
+
+              <!-- Location Item -->
+              <div class="contact-detail-item">
+                <div class="detail-icon">
+                  <i class="fa-solid fa-location-dot"></i>
+                </div>
+                <div class="detail-content">
+                  <span class="detail-label">Location &amp; Work Mode</span>
+                  <span class="detail-val">Open to Remote, Hybrid, &amp; On-Site</span>
+                </div>
+              </div>
+
+              <!-- Availability Status -->
+              <div class="contact-detail-item">
+                <div class="detail-icon icon-status">
+                  <i class="fa-solid fa-briefcase"></i>
+                </div>
+                <div class="detail-content">
+                  <span class="detail-label">Current Status</span>
+                  <span class="detail-val status-badge-active"><span class="pulse-indicator"></span> Actively Looking for Roles</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Social Media Handles -->
+            <div class="contact-social-section">
+              <span class="social-header-title">Find me on the web:</span>
+              <div class="contact-social-pills">
+                <a href="https://github.com/dakshfadadu236" target="_blank" rel="noopener noreferrer" class="social-pill-btn" aria-label="GitHub Profile">
+                  <i class="fa-brands fa-github"></i>
+                  <span>GitHub</span>
+                </a>
+                <a href="https://www.linkedin.com/in/daksh-fadadu" target="_blank" rel="noopener noreferrer" class="social-pill-btn" aria-label="LinkedIn Profile">
+                  <i class="fa-brands fa-linkedin-in"></i>
+                  <span>LinkedIn</span>
+                </a>
+                <a href="assets/docs/FD_Resume.pdf" download="Daksh_Fadadu_Resume.pdf" class="social-pill-btn highlight-pill" aria-label="Download Resume">
+                  <i class="fa-solid fa-file-arrow-down"></i>
+                  <span>Resume (PDF)</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Interactive Contact Form -->
+          <div class="contact-form-wrapper card-glass reveal">
+            <h3 class="form-title">Send a Direct Message</h3>
+            <p class="form-desc">Fill in the fields below and I'll get back to you within 24 hours.</p>
+
+            <form action="https://formboost.app/f/4gzvx8a7" method="POST" id="contact-form" class="contact-form" novalidate>
+              <!-- Name & Email Row -->
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="name" class="form-label">Your Name <span class="required">*</span></label>
+                  <div class="input-wrapper">
+                    <i class="fa-solid fa-user input-icon"></i>
+                    <input type="text" id="name" name="name" class="form-input" placeholder="e.g. Alex Rivera" required autocomplete="name">
+                  </div>
+                  <span class="error-msg" id="name-error">Please enter your name.</span>
+                </div>
+
+                <div class="form-group">
+                  <label for="email" class="form-label">Email Address <span class="required">*</span></label>
+                  <div class="input-wrapper">
+                    <i class="fa-solid fa-at input-icon"></i>
+                    <input type="email" id="email" name="email" class="form-input" placeholder="e.g. alex@example.com" required autocomplete="email">
+                  </div>
+                  <span class="error-msg" id="email-error">Please enter a valid email address.</span>
+                </div>
+              </div>
+
+              <!-- Subject Input -->
+              <div class="form-group">
+                <label for="subject" class="form-label">Subject <span class="required">*</span></label>
+                <div class="input-wrapper">
+                  <i class="fa-solid fa-tag input-icon"></i>
+                  <input type="text" id="subject" name="subject" class="form-input" placeholder="e.g. Internship Inquiry / Project Collaboration" required>
+                </div>
+                <span class="error-msg" id="subject-error">Please enter a subject.</span>
+              </div>
+
+              <!-- Message Textarea -->
+              <div class="form-group">
+                <label for="message" class="form-label">Message <span class="required">*</span></label>
+                <div class="input-wrapper textarea-wrapper">
+                  <i class="fa-solid fa-message input-icon"></i>
+                  <textarea id="message" name="message" class="form-input form-textarea" rows="5" placeholder="Hi Daksh, I came across your portfolio and would like to discuss an opportunity..." required></textarea>
+                </div>
+                <span class="error-msg" id="message-error">Please write a message (at least 10 characters).</span>
+              </div>
+
+              <!-- Submit Button -->
+              <button type="submit" class="btn btn-primary btn-submit" id="submit-btn">
+                <span class="btn-text">Send Message</span>
+                <i class="fa-solid fa-paper-plane btn-icon"></i>
+                <span class="spinner" id="form-spinner"></span>
+              </button>
+
+              <!-- Form Alert Banner -->
+              <div class="form-alert" id="form-alert" role="alert" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="footer">
+    <div class="container footer-container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="#hero" class="nav-logo">
+            <span class="logo-bracket">&lt;</span><span class="logo-name">Daksh</span><span class="logo-accent">.dev /&gt;</span>
+          </a>
+          <p class="footer-tagline">
+            Computer Engineering Student @ LDRP-ITR &amp; Full Stack MERN Developer crafting high-performance, secure web applications with clean code.
+          </p>
+        </div>
+
+        <div class="footer-nav">
+          <h4 class="footer-heading">Quick Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="#hero"><i class="fa-solid fa-angle-right"></i> Home</a></li>
+            <li><a href="#about"><i class="fa-solid fa-angle-right"></i> About</a></li>
+            <li><a href="#skills"><i class="fa-solid fa-angle-right"></i> Skills</a></li>
+            <li><a href="#projects"><i class="fa-solid fa-angle-right"></i> Projects</a></li>
+            <li><a href="#education"><i class="fa-solid fa-angle-right"></i> Education</a></li>
+            <li><a href="#contact"><i class="fa-solid fa-angle-right"></i> Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-contact">
+          <h4 class="footer-heading">Get in Touch</h4>
+          <p><i class="fa-solid fa-envelope"></i> dakshfadadu236@gmail.com</p>
+          <p><i class="fa-solid fa-briefcase"></i> Open for Roles &amp; Internships</p>
+          <div class="footer-social-icons">
+            <a href="https://github.com/dakshfadadu236" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+            <a href="https://www.linkedin.com/in/daksh-fadadu" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="mailto:dakshfadadu236@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="copyright-text">
+          &copy; <span id="current-year">2026</span> <strong>Daksh Fadadu</strong>. All rights reserved. Built with semantic HTML5, modern CSS3 &amp; vanilla JavaScript.
+        </p>
+        <a href="#hero" class="footer-back-to-top" aria-label="Back to top">
+          <span>Back to Top</span>
+          <i class="fa-solid fa-arrow-up"></i>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== QUICK VIEW PROJECT MODAL ==================== -->
+  <div class="modal-overlay" id="project-modal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-container card-glass">
+      <button class="modal-close" id="modal-close-btn" aria-label="Close modal">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="modal-body" id="modal-body-content">
+        <!-- Content will be injected dynamically by JavaScript -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Back-To-Top Button -->
+  <button class="back-to-top-btn" id="back-to-top-btn" aria-label="Scroll to top of page">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+  <!-- Toast Notification Box -->
+  <div class="toast-notification" id="toast-notification">
+    <i class="fa-solid fa-circle-check toast-icon"></i>
+    <span class="toast-message" id="toast-message">Notification message here</span>
+  </div>
+
+  <!-- Main JavaScript File -->
+  <script src="js/main.js"></script>
+</body>
+</html>

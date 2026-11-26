@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 380" width="100%" height="100%">
+  <defs>
+    <linearGradient id="aiBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a0a14"/>
+      <stop offset="100%" stop-color="#141126"/>
+    </linearGradient>
+    <linearGradient id="scoreGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#6366f1"/>
+      <stop offset="50%" stop-color="#a855f7"/>
+      <stop offset="100%" stop-color="#06b6d4"/>
+    </linearGradient>
+    <filter id="aiGlow">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+
+  <rect width="600" height="380" rx="16" fill="url(#aiBg)"/>
+
+  <!-- Browser Chrome Top Bar -->
+  <rect x="0" y="0" width="600" height="42" rx="16" fill="#1e293b" opacity="0.85"/>
+  <circle cx="28" cy="21" r="5" fill="#ef4444"/>
+  <circle cx="46" cy="21" r="5" fill="#f59e0b"/>
+  <circle cx="64" cy="21" r="5" fill="#10b981"/>
+  <rect x="100" y="10" width="370" height="22" rx="6" fill="#0f172a" opacity="0.75"/>
+  <text x="285" y="25" fill="#94a3b8" font-family="'JetBrains Mono', monospace" font-size="11" text-anchor="middle">https://ai-resume-analyzer.dev/report/ATS-892</text>
+
+  <!-- Left: ATS Score Ring & Match Overview -->
+  <g transform="translate(25, 60)">
+    <rect width="210" height="295" rx="10" fill="#0f172a" stroke="#1e293b" stroke-width="1"/>
+
+    <!-- Circular ATS Score Gauge -->
+    <g transform="translate(105, 95)">
+      <!-- Background Ring -->
+      <circle cx="0" cy="0" r="52" fill="none" stroke="#1e293b" stroke-width="10"/>
+      <!-- Value Ring (88%) -->
+      <circle cx="0" cy="0" r="52" fill="none" stroke="url(#scoreGrad)" stroke-width="10" stroke-linecap="round" stroke-dasharray="326" stroke-dashoffset="39" transform="rotate(-90)"/>
+      <text x="0" y="5" fill="#ffffff" font-family="'JetBrains Mono', monospace" font-size="26" font-weight="bold" text-anchor="middle">88%</text>
+      <text x="0" y="22" fill="#06b6d4" font-family="sans-serif" font-size="9" font-weight="bold" text-anchor="middle">ATS MATCH</text>
+    </g>
+
+    <!-- Verdict Badge -->
+    <rect x="35" y="170" width="140" height="24" rx="12" fill="rgba(16, 185, 129, 0.15)"/>
+    <text x="105" y="186" fill="#34d399" font-family="sans-serif" font-size="10" font-weight="bold" text-anchor="middle">✓ EXCELLENT FIT</text>
+
+    <!-- Score Breakdown -->
+    <g transform="translate(20, 210)">
+      <text x="0" y="10" fill="#94a3b8" font-family="sans-serif" font-size="10">Keywords Matched</text>
+      <text x="170" y="10" fill="#f8fafc" font-family="'JetBrains Mono', monospace" font-size="10" text-anchor="end">18 / 20</text>
+      <rect y="16" width="170" height="4" rx="2" fill="#1e293b"/>
+      <rect y="16" width="153" height="4" rx="2" fill="#6366f1"/>
+
+      <text x="0" y="38" fill="#94a3b8" font-family="sans-serif" font-size="10">Formatting &amp; Readability</text>
+      <text x="170" y="38" fill="#f8fafc" font-family="'JetBrains Mono', monospace" font-size="10" text-anchor="end">94%</text>
+      <rect y="44" width="170" height="4" rx="2" fill="#1e293b"/>
+      <rect y="44" width="160" height="4" rx="2" fill="#10b981"/>
+
+      <text x="0" y="66" fill="#94a3b8" font-family="sans-serif" font-size="10">Skills Alignment</text>
+      <text x="170" y="66" fill="#f8fafc" font-family="'JetBrains Mono', monospace" font-size="10" text-anchor="end">85%</text>
+      <rect y="72" width="170" height="4" rx="2" fill="#1e293b"/>
+      <rect y="72" width="145" height="4" rx="2" fill="#06b6d4"/>
+    </g>
+  </g>
+
+  <!-- Right: Semantic Analysis & AI Feedback -->
+  <g transform="translate(255, 60)">
+    <rect width="320" height="295" rx="10" fill="#0f172a" stroke="#1e293b" stroke-width="1"/>
+
+    <!-- Header -->
+    <text x="20" y="30" fill="#f8fafc" font-family="sans-serif" font-size="13" font-weight="bold">AI Semantic Resume Analysis</text>
+    <rect x="235" y="16" width="68" height="20" rx="10" fill="rgba(168, 85, 247, 0.2)"/>
+    <text x="269" y="30" fill="#c084fc" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="bold" text-anchor="middle">GPT / NLP</text>
+
+    <!-- Parsed Skills Tags -->
+    <text x="20" y="58" fill="#94a3b8" font-family="sans-serif" font-size="10" font-weight="600">PARSED CORE SKILLS:</text>
+    
+    <g transform="translate(20, 68)">
+      <rect x="0" y="0" width="70" height="22" rx="4" fill="rgba(99, 102, 241, 0.2)" stroke="#6366f1" stroke-width="1"/>
+      <text x="35" y="15" fill="#c7d2fe" font-family="'JetBrains Mono', monospace" font-size="9" text-anchor="middle">✓ React.js</text>
+
+      <rect x="76" y="0" width="70" height="22" rx="4" fill="rgba(99, 102, 241, 0.2)" stroke="#6366f1" stroke-width="1"/>
+      <text x="111" y="15" fill="#c7d2fe" font-family="'JetBrains Mono', monospace" font-size="9" text-anchor="middle">✓ Node.js</text>
+
+      <rect x="152" y="0" width="75" height="22" rx="4" fill="rgba(99, 102, 241, 0.2)" stroke="#6366f1" stroke-width="1"/>
+      <text x="189" y="15" fill="#c7d2fe" font-family="'JetBrains Mono', monospace" font-size="9" text-anchor="middle">✓ MongoDB</text>
+
+      <rect x="233" y="0" width="45" height="22" rx="4" fill="rgba(99, 102, 241, 0.2)" stroke="#6366f1" stroke-width="1"/>
+      <text x="255" y="15" fill="#c7d2fe" font-family="'JetBrains Mono', monospace" font-size="9" text-anchor="middle">✓ C++</text>
+    </g>
+
+    <!-- Missing Keywords Alert -->
+    <g transform="translate(20, 104)">
+      <rect width="280" height="42" rx="8" fill="rgba(245, 158, 11, 0.1)" stroke="rgba(245, 158, 11, 0.3)" stroke-width="1"/>
+      <text x="12" y="18" fill="#fbbf24" font-family="sans-serif" font-size="10" font-weight="bold">⚡ Recommended Missing Keywords:</text>
+      <text x="12" y="32" fill="#fde68a" font-family="'JetBrains Mono', monospace" font-size="9">+ Docker Containerization, + CI/CD Pipelines</text>
+    </g>
+
+    <!-- AI Insights Box -->
+    <text x="20" y="168" fill="#94a3b8" font-family="sans-serif" font-size="10" font-weight="600">ACTIONABLE AI SUGGESTIONS:</text>
+
+    <g transform="translate(20, 180)">
+      <!-- Suggestion 1 -->
+      <rect width="280" height="44" rx="6" fill="#030712" stroke="#1e293b" stroke-width="1"/>
+      <circle cx="16" cy="22" r="6" fill="#10b981"/>
+      <text x="30" y="18" fill="#f8fafc" font-family="sans-serif" font-size="10" font-weight="600">Strong Engineering Action Verbs</text>
+      <text x="30" y="32" fill="#64748b" font-family="sans-serif" font-size="9">Sections use impactful verbs ("Architected", "Engineered")</text>
+
+      <!-- Suggestion 2 -->
+      <rect y="50" width="280" height="44" rx="6" fill="#030712" stroke="#1e293b" stroke-width="1"/>
+      <circle cx="16" cy="72" r="6" fill="#6366f1"/>
+      <text x="30" y="68" fill="#f8fafc" font-family="sans-serif" font-size="10" font-weight="600">Include Quantifiable Metrics</text>
+      <text x="30" y="82" fill="#64748b" font-family="sans-serif" font-size="9">Adding benchmark numbers increased ATS impact by +12%</text>
+    </g>
+
+    <rect x="20" y="260" width="280" height="24" rx="6" fill="#1e1b4b"/>
+    <text x="160" y="276" fill="#a5b4fc" font-family="'JetBrains Mono', monospace" font-size="9" text-anchor="middle">✨ PDF parsed &amp; vectorized via LangChain &amp; OpenAI</text>
+  </g>
+</svg>
