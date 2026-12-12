@@ -16,8 +16,11 @@ document.addEventListener('DOMContentLoaded', () => {
     currentYearEl.textContent = new Date().getFullYear();
   }
 
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const supportsFineHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
   // ----------------------------------------------------------------------------
-  // 2. INTERACTIVE PARTICLES CANVAS
+  // 2. INTERACTIVE PARTICLES & SUBTLE FLOATING 3D GEOMETRY CANVAS
   // ----------------------------------------------------------------------------
   const canvas = document.getElementById('bg-canvas');
   if (canvas) {
@@ -26,30 +29,35 @@ document.addEventListener('DOMContentLoaded', () => {
     let height = (canvas.height = window.innerHeight);
 
     let particles = [];
-    const particleCount = Math.min(Math.floor(width / 22), 65);
+    let floatingShapes = [];
+    const particleCount = Math.min(Math.floor(width / 24), 56);
+    const getShapeCount = () => (width < 768 ? 9 : 16);
     const maxDistance = 110;
 
-    let mouse = { x: null, y: null, radius: 120 };
+    let mouse = { x: null, y: null, radius: 130 };
 
-    window.addEventListener('mousemove', (e) => {
-      mouse.x = e.clientX;
-      mouse.y = e.clientY;
-    });
+    if (supportsFineHover && !prefersReducedMotion) {
+      window.addEventListener('mousemove', (e) => {
+        mouse.x = e.clientX;
+        mouse.y = e.clientY;
+      }, { passive: true });
 
-    window.addEventListener('mouseout', () => {
-      mouse.x = null;
-      mouse.y = null;
-    });
+      window.addEventListener('mouseout', () => {
+        mouse.x = null;
+        mouse.y = null;
+      });
+    }
 
     class Particle {
       constructor() {
         this.x = Math.random() * width;
         this.y = Math.random() * height;
-        this.vx = (Math.random() - 0.5) * 0.45;
-        this.vy = (Math.random() - 0.5) * 0.45;
-        this.radius = Math.random() * 1.8 + 0.8;
-        this.baseColor = Math.random() > 0.4 ? 'rgba(99, 102, 241, ' : 'rgba(6, 182, 212, ';
-        this.alpha = Math.random() * 0.45 + 0.15;
+        this.z = Math.random() * 0.65 + 0.35;
+        this.vx = (Math.random() - 0.5) * 0.42 * this.z;
+        this.vy = (Math.random() - 0.5) * 0.42 * this.z;
+        this.radius = (Math.random() * 1.5 + 0.7) * this.z;
+        this.baseColor = Math.random() > 0.35 ? 'rgba(234, 88, 12, ' : 'rgba(82, 82, 82, ';
+        this.alpha = (Math.random() * 0.24 + 0.1) * this.z;
       }
 
       update() {
@@ -67,8 +75,8 @@ document.addEventListener('DOMContentLoaded', () => {
           if (dist < mouse.radius) {
             const angle = Math.atan2(dy, dx);
             const force = (mouse.radius - dist) / mouse.radius;
-            this.x -= Math.cos(angle) * force * 1.5;
-            this.y -= Math.sin(angle) * force * 1.5;
+            this.x -= Math.cos(angle) * force * 1.4;
+            this.y -= Math.sin(angle) * force * 1.4;
           }
         }
       }
@@ -81,10 +89,162 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
 
+    // Subtle floating 3D wireframe polyhedra in background depth matching portfolio palette
+    const CUBE_VERTS = [
+      [-1, -1, -1], [1, -1, -1], [1, 1, -1], [-1, 1, -1],
+      [-1, -1, 1], [1, -1, 1], [1, 1, 1], [-1, 1, 1]
+    ];
+    const CUBE_EDGES = [
+      [0, 1], [1, 2], [2, 3], [3, 0],
+      [4, 5], [5, 6], [6, 7], [7, 4],
+      [0, 4], [1, 5], [2, 6], [3, 7]
+    ];
+    const OCTA_VERTS = [
+      [0, -1.3, 0], [1.05, 0, 0], [0, 0, 1.05], [-1.05, 0, 0], [0, 0, -1.05], [0, 1.3, 0]
+    ];
+    const OCTA_EDGES = [
+      [0, 1], [0, 2], [0, 3], [0, 4],
+      [5, 1], [5, 2], [5, 3], [5, 4],
+      [1, 2], [2, 3], [3, 4], [4, 1]
+    ];
+    const TETRA_VERTS = [
+      [0, -1.25, 0], [1.1, 0.85, 0.7], [-1.1, 0.85, 0.7], [0, 0.85, -1.15]
+    ];
+    const TETRA_EDGES = [
+      [0, 1], [0, 2], [0, 3],
+      [1, 2], [2, 3], [3, 1]
+    ];
+
+    const SHAPE_PALETTE = [
+      { stroke: 'rgba(234, 88, 12, 0.28)', fill: 'rgba(234, 88, 12, 0.03)', node: 'rgba(234, 88, 12, 0.36)' },     // Primary Orange
+      { stroke: 'rgba(194, 65, 12, 0.24)', fill: 'rgba(194, 65, 12, 0.025)', node: 'rgba(194, 65, 12, 0.32)' },   // Hover Dark Orange
+      { stroke: 'rgba(23, 23, 23, 0.16)', fill: 'rgba(23, 23, 23, 0.02)', node: 'rgba(23, 23, 23, 0.22)' },       // Heading Black
+      { stroke: 'rgba(82, 82, 82, 0.2)', fill: 'rgba(82, 82, 82, 0.025)', node: 'rgba(82, 82, 82, 0.26)' }       // Body Grey
+    ];
+
+    class FloatingShape3D {
+      constructor(index, total) {
+        const type = index % 3;
+        if (type === 0) {
+          this.verts = CUBE_VERTS;
+          this.edges = CUBE_EDGES;
+        } else if (type === 1) {
+          this.verts = OCTA_VERTS;
+          this.edges = OCTA_EDGES;
+        } else {
+          this.verts = TETRA_VERTS;
+          this.edges = TETRA_EDGES;
+        }
+
+        // Distribute evenly across viewport with organic jitter
+        const cols = Math.ceil(Math.sqrt(total * (width / Math.max(height, 1))));
+        const rows = Math.ceil(total / Math.max(cols, 1));
+        const col = index % Math.max(cols, 1);
+        const row = Math.floor(index / Math.max(cols, 1));
+        const cellW = width / Math.max(cols, 1);
+        const cellH = height / Math.max(rows, 1);
+
+        this.x = col * cellW + (0.2 + Math.random() * 0.6) * cellW;
+        this.y = row * cellH + (0.2 + Math.random() * 0.6) * cellH;
+        this.depth = Math.random() * 0.6 + 0.55;
+        this.size = (Math.random() * 22 + 22) * this.depth;
+        this.vx = (Math.random() - 0.5) * 0.28 * this.depth;
+        this.vy = (Math.random() - 0.5) * 0.28 * this.depth;
+        this.rx = Math.random() * Math.PI * 2;
+        this.ry = Math.random() * Math.PI * 2;
+        this.vrx = (Math.random() - 0.5) * 0.006 + 0.002;
+        this.vry = (Math.random() - 0.5) * 0.007 + 0.0025;
+        this.palette = SHAPE_PALETTE[index % SHAPE_PALETTE.length];
+      }
+
+      update() {
+        this.x += this.vx;
+        this.y += this.vy;
+        this.rx += this.vrx;
+        this.ry += this.vry;
+
+        // Gentle mouse repulsion as floating background obstacles
+        if (mouse.x !== null && mouse.y !== null) {
+          const dx = mouse.x - this.x;
+          const dy = mouse.y - this.y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          const avoidRadius = 150;
+          if (dist < avoidRadius && dist > 0.1) {
+            const force = (avoidRadius - dist) / avoidRadius;
+            this.x -= (dx / dist) * force * 0.9 * this.depth;
+            this.y -= (dy / dist) * force * 0.9 * this.depth;
+          }
+        }
+
+        if (this.x < -70) this.x = width + 70;
+        if (this.x > width + 70) this.x = -70;
+        if (this.y < -70) this.y = height + 70;
+        if (this.y > height + 70) this.y = -70;
+      }
+
+      draw() {
+        const cosX = Math.cos(this.rx);
+        const sinX = Math.sin(this.rx);
+        const cosY = Math.cos(this.ry);
+        const sinY = Math.sin(this.ry);
+        const focal = 250;
+
+        let offsetX = 0;
+        let offsetY = 0;
+        if (mouse.x !== null && mouse.y !== null) {
+          offsetX = ((mouse.x - width * 0.5) / width) * 24 * this.depth;
+          offsetY = ((mouse.y - height * 0.5) / height) * 24 * this.depth;
+        }
+
+        const projected = this.verts.map(([vx, vy, vz]) => {
+          const x1 = vx * cosY - vz * sinY;
+          const z1 = vx * sinY + vz * cosY;
+          const y2 = vy * cosX - z1 * sinX;
+          const z2 = vy * sinX + z1 * cosX;
+
+          const scale = focal / (focal + z2 * this.size * 0.5);
+          return [
+            this.x + offsetX + x1 * this.size * scale,
+            this.y + offsetY + y2 * this.size * scale
+          ];
+        });
+
+        // Subtle soft translucent core aura
+        ctx.beginPath();
+        ctx.arc(this.x + offsetX, this.y + offsetY, this.size * 0.95, 0, Math.PI * 2);
+        ctx.fillStyle = this.palette.fill;
+        ctx.fill();
+
+        // Crisp 3D wireframe edges
+        ctx.beginPath();
+        for (let i = 0; i < this.edges.length; i++) {
+          const [a, b] = this.edges[i];
+          ctx.moveTo(projected[a][0], projected[a][1]);
+          ctx.lineTo(projected[b][0], projected[b][1]);
+        }
+        ctx.strokeStyle = this.palette.stroke;
+        ctx.lineWidth = 1.35;
+        ctx.stroke();
+
+        // Crisp corner vertices
+        ctx.fillStyle = this.palette.node;
+        for (let i = 0; i < projected.length; i++) {
+          ctx.beginPath();
+          ctx.arc(projected[i][0], projected[i][1], 1.7, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+    }
+
     function initParticles() {
       particles = [];
       for (let i = 0; i < particleCount; i++) {
         particles.push(new Particle());
+      }
+      const totalShapes = getShapeCount();
+      floatingShapes = [];
+      for (let i = 0; i < totalShapes; i++) {
+        floatingShapes.push(new FloatingShape3D(i, totalShapes));
       }
     }
 
@@ -100,7 +260,7 @@ document.addEventListener('DOMContentLoaded', () => {
             ctx.beginPath();
             ctx.moveTo(particles[i].x, particles[i].y);
             ctx.lineTo(particles[j].x, particles[j].y);
-            ctx.strokeStyle = `rgba(99, 102, 241, ${opacity * 0.14})`;
+            ctx.strokeStyle = `rgba(234, 88, 12, ${opacity * 0.1})`;
             ctx.lineWidth = 0.75;
             ctx.stroke();
           }
@@ -108,18 +268,30 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
 
-    function animate() {
+    function renderFrame(shouldUpdate) {
       ctx.clearRect(0, 0, width, height);
+      for (let i = 0; i < floatingShapes.length; i++) {
+        if (shouldUpdate) floatingShapes[i].update();
+        floatingShapes[i].draw();
+      }
       for (let i = 0; i < particles.length; i++) {
-        particles[i].update();
+        if (shouldUpdate) particles[i].update();
         particles[i].draw();
       }
       connectParticles();
+    }
+
+    function animate() {
+      renderFrame(true);
       requestAnimationFrame(animate);
     }
 
     initParticles();
-    animate();
+    if (prefersReducedMotion) {
+      renderFrame(false);
+    } else {
+      animate();
+    }
 
     let resizeTimeout;
     window.addEventListener('resize', () => {
@@ -128,6 +300,7 @@ document.addEventListener('DOMContentLoaded', () => {
         width = canvas.width = window.innerWidth;
         height = canvas.height = window.innerHeight;
         initParticles();
+        if (prefersReducedMotion) renderFrame(false);
       }, 150);
     });
   }
@@ -275,6 +448,9 @@ document.addEventListener('DOMContentLoaded', () => {
             card.style.opacity = '1';
             card.style.transform = 'scale(1)';
           }, 20);
+          setTimeout(() => {
+            if (card.style.display === 'flex') card.style.transform = '';
+          }, 300);
         } else {
           card.style.opacity = '0';
           card.style.transform = 'scale(0.95)';
@@ -307,6 +483,9 @@ document.addEventListener('DOMContentLoaded', () => {
             card.style.opacity = '1';
             card.style.transform = 'scale(1)';
           }, 20);
+          setTimeout(() => {
+            if (card.style.display === 'flex') card.style.transform = '';
+          }, 300);
         } else {
           card.style.opacity = '0';
           card.style.transform = 'scale(0.95)';
@@ -656,4 +835,112 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   revealElements.forEach((el) => revealObserver.observe(el));
+
+  // ----------------------------------------------------------------------------
+  // 13. 3D MOUSE INTERACTION (HERO PARALLAX & CARD TILT)
+  // ----------------------------------------------------------------------------
+  if (!prefersReducedMotion && supportsFineHover) {
+    // 13a. Smooth 3D Hero Parallax Stage
+    const heroSection = document.getElementById('hero');
+    const avatarCardWrapper = document.querySelector('.avatar-card-wrapper');
+
+    if (heroSection && avatarCardWrapper) {
+      let targetRx = 0;
+      let targetRy = 0;
+      let currentRx = 0;
+      let currentRy = 0;
+      let heroRafId = null;
+
+      function updateHeroParallax() {
+        currentRx += (targetRx - currentRx) * 0.1;
+        currentRy += (targetRy - currentRy) * 0.1;
+
+        avatarCardWrapper.style.transform = `perspective(1100px) rotateX(${currentRx.toFixed(2)}deg) rotateY(${currentRy.toFixed(2)}deg)`;
+
+        if (Math.abs(targetRx - currentRx) > 0.03 || Math.abs(targetRy - currentRy) > 0.03) {
+          heroRafId = requestAnimationFrame(updateHeroParallax);
+        } else {
+          heroRafId = null;
+          if (targetRx === 0 && targetRy === 0) {
+            avatarCardWrapper.classList.remove('is-tilting');
+            avatarCardWrapper.style.transform = '';
+          }
+        }
+      }
+
+      heroSection.addEventListener('mousemove', (e) => {
+        const rect = heroSection.getBoundingClientRect();
+        const normX = (e.clientX - rect.left) / rect.width - 0.5;
+        const normY = (e.clientY - rect.top) / rect.height - 0.5;
+
+        targetRy = normX * 14;
+        targetRx = -normY * 12;
+        avatarCardWrapper.classList.add('is-tilting');
+        if (!heroRafId) {
+          heroRafId = requestAnimationFrame(updateHeroParallax);
+        }
+      }, { passive: true });
+
+      heroSection.addEventListener('mouseleave', () => {
+        targetRx = 0;
+        targetRy = 0;
+        if (!heroRafId) {
+          heroRafId = requestAnimationFrame(updateHeroParallax);
+        }
+      });
+    }
+
+    // 13b. Mouse-following 3D Tilt for Cards
+    function attach3DTilt(selector, { maxTilt, liftY, liftZ, scale }) {
+      const elements = document.querySelectorAll(selector);
+
+      elements.forEach((el) => {
+        let rafId = null;
+        let lastEvent = null;
+
+        function applyTilt() {
+          rafId = null;
+          if (!lastEvent) return;
+
+          const rect = el.getBoundingClientRect();
+          const x = lastEvent.clientX - rect.left;
+          const y = lastEvent.clientY - rect.top;
+          const normX = x / rect.width - 0.5;
+          const normY = y / rect.height - 0.5;
+
+          const rotateY = normX * (maxTilt * 2);
+          const rotateX = -normY * (maxTilt * 2);
+
+          el.style.setProperty('--mouse-x', `${x.toFixed(1)}px`);
+          el.style.setProperty('--mouse-y', `${y.toFixed(1)}px`);
+          el.style.transform = `perspective(1050px) translate3d(0, ${liftY}px, ${liftZ}px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) scale3d(${scale}, ${scale}, ${scale})`;
+        }
+
+        el.addEventListener('mouseenter', () => {
+          el.classList.add('is-tilting');
+        });
+
+        el.addEventListener('mousemove', (e) => {
+          lastEvent = e;
+          if (!rafId) {
+            rafId = requestAnimationFrame(applyTilt);
+          }
+        }, { passive: true });
+
+        el.addEventListener('mouseleave', () => {
+          lastEvent = null;
+          if (rafId) {
+            cancelAnimationFrame(rafId);
+            rafId = null;
+          }
+          el.classList.remove('is-tilting');
+          el.style.transform = '';
+        });
+      });
+    }
+
+    attach3DTilt('.skill-card', { maxTilt: 5, liftY: -6, liftZ: 8, scale: 1.01 });
+    attach3DTilt('.pillar-card', { maxTilt: 3.5, liftY: -4, liftZ: 6, scale: 1.006 });
+    attach3DTilt('.contact-info, .contact-form-wrapper', { maxTilt: 1.8, liftY: -2, liftZ: 4, scale: 1.002 });
+  }
 });
