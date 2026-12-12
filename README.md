@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Daksh Fadadu — Personal Developer Portfolio Website
 
 A modern, high-performance, and fully responsive developer portfolio website built using **semantic HTML5, modern CSS3, and Vanilla JavaScript**.
@@ -98,3 +99,7 @@ Simply double-click the `index.html` file or drag and drop it into any modern we
 - **Email Address**: Configured to `dakshfadadu236@gmail.com` across `index.html`, `js/main.js`, and `assets/docs/FD_Resume.pdf`.
 - **Resume File**: Replace `assets/docs/FD_Resume.pdf` with your actual updated resume PDF.
 - **Projects**: Edit project descriptions and URLs in `index.html` and in the `projectData` object inside `js/main.js`.
+=======
+# my-portfolio
+A modern and responsive personal developer portfolio built using HTML, CSS, and JavaScript. Showcases my skills, projects, education, and experience with a clean, minimal design.
+>>>>>>> 371d40820a494eb4b0342396abae1d8e7d3a3fd4
